@@ -1,0 +1,122 @@
+body {
+    font-family: 'Comfortaa', cursive, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+    background-attachment: fixed;
+    margin: 0;
+    padding: 40px 20px;
+    color: #4a4a4a;
+}
+
+.main-wrapper { max-width: 850px; margin: 0 auto; }
+
+/* Заголовок "Создание открыток" */
+h1 { 
+    text-align: center; 
+    color: #8d93de; 
+    font-size: 2.4rem; 
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0px #214a8c, 4px 4px 5px rgba(255, 213, 79, 0.4); 
+}
+
+h3 { color: #666; margin-top: 40px; border-bottom: 2px dashed #f8bbd0; padding-bottom: 10px; }
+
+.form-container {
+    background: #ffffff; padding: 30px; border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(255, 182, 193, 0.2); 
+    margin-bottom: 30px;
+    border: 2px solid #fff;
+}
+
+.inputs-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+.inputs-group input {
+    padding: 15px; border: 2px solid #fce4ec; border-radius: 12px;
+    font-size: 16px; font-family: 'Comfortaa', cursive; outline: none;
+    transition: all 0.3s; background-color: #fffafb;
+}
+.inputs-group input:focus {
+    border-color: #f8bbd0; background-color: #fff;
+    box-shadow: 0 0 8px rgba(248, 187, 208, 0.4);
+}
+
+.actions-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+#themeSelect {
+    padding: 15px; border: 2px solid #fce4ec; border-radius: 12px;
+    font-size: 16px; font-family: 'Comfortaa', cursive; outline: none;
+    cursor: pointer; background-color: #fffafb; flex-grow: 1;
+}
+#themeSelect:focus { border-color: #f8bbd0; }
+
+#sendBtn {
+    padding: 15px 30px; background-color: #ffb6b9; color: white;
+    border: none; border-radius: 12px; cursor: pointer; font-size: 16px;
+    font-family: 'Comfortaa', cursive; font-weight: bold; transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(255, 182, 185, 0.4);
+}
+#sendBtn:disabled { background-color: #f0f0f0; box-shadow: none; cursor: not-allowed; color: #b0b0b0; }
+#sendBtn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(255, 182, 185, 0.6); }
+
+.history { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+
+/* --- БАЗОВЫЙ СТИЛЬ ОТКРЫТКИ --- */
+.card {
+    width: 260px; min-height: 180px; padding: 25px;
+    border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; transition: transform 0.3s, box-shadow 0.3s;
+    transform: rotate(-1deg);
+    background-repeat: no-repeat; 
+}
+.card:nth-child(even) { transform: rotate(1deg); }
+.card:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10;
+}
+
+.card-text, .card-from, .card-to { position: relative; z-index: 2; }
+.card-text { font-size: 18px; font-weight: bold; margin-bottom: 15px; word-wrap: break-word; }
+.card-from, .card-to { font-size: 14px; text-align: right; font-style: italic; opacity: 0.8;}
+
+/* =========================================
+   ТЕМЫ ОТКРЫТОК 
+   ========================================= */
+.theme-light { background-color: #ffffff; border: 2px solid #f0f0f0; color: #4a4a4a; }
+.theme-dark { background: linear-gradient(135deg, #2c3e50, #1a252f); border: 2px solid #34495e; color: #ecf0f1; }
+.theme-gradient { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); border: none; color: #6a1b9a; text-shadow: 1px 1px 2px rgba(255,255,255,0.5); }
+
+.theme-winter {
+    background-color: #e3f2fd;
+    border: 2px solid #90caf9;
+    color: #1565c0;
+    background-image: url('images/snowflake.png'), url('images/snowflake.png'), url('images/snowman.png');
+    background-size: 40px, 30px, 60px;
+    background-position: 10% 10%, 80% 70%, 85% 15%;
+}
+
+.theme-pickme {
+    background-color: #fce4ec;
+    border: 2px solid #f8bbd0;
+    color: #c2185b;
+    background
+ge: url('images/heart.png'), url('images/heart.png'), url('images/heart.png'), url('images/heart.png');
+    background-size: 30px, 25px, 35px, 20px;
+    background-position: 10% 80%, 85% 20%, 20% 20%, 90% 90%;
+}
+
+.theme-nature {
+    background-color: #dcedc8;
+    border: 2px solid #aed581;
+    color: #33691e;
+    background-image: url('images/flower.png'), url('images/flower.png'), url('images/flower.png'), url('images/flower.png');
+    background-size: 35px, 45px, 25px, 40px;
+    background-position: 85% 15%, 15% 80%, 90% 85%, 15% 15%;
+}
+
+/* Кнопка удаления */
+.delete-card-btn {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(255,255,255,0.7); border: none; border-radius: 50%;
+    width: 25px; height: 25px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; cursor: pointer; color: #ff4d4d; transition: 0.2s;
+    z-index: 10;
+}
+.delete-card-btn:hover { background: #ff4d4d; color: white; transform: scale(1.1); }-ima

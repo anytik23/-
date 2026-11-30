@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Практическая №4. Создание открыток</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <h1>Создание открыток</h1>
+        
+        <div class="form-container">
+            <div class="inputs-group">
+                <input type="text" id="cardText" placeholder="Текст открытки">
+                <input type="text" id="cardFrom" placeholder="От кого">
+                <input type="text" id="cardTo" placeholder="Кому">
+            </div>
+
+            <div class="actions-row">
+                <select id="themeSelect">
+                    <option value="theme-light">Светлая</option>
+                    <option value="theme-dark">Темная</option>
+                    <option value="theme-winter">Зимняя</option>
+                    <option value="theme-pickme">Пикми</option>
+                    <option value="theme-gradient">Градиент</option>
+                    <option value="theme-nature">Природа</option>
+                </select>
+                <button id="sendBtn" disabled>Отправить</button>
+            </div>
+        </div>
+
+        <h3>История отправленных открыток</h3>
+        <div id="historyContainer" class="history"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
